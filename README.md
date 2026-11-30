@@ -1,48 +1,56 @@
-
 # Experiment 4: Project Repository, Git Workflow and PyTorch–CUDA Development Environment Setup
 
 ## Student Details
 
 - **Name:** REDDYKONDA HARSHINI
-- **Roll No:** 2510080019
-- **Experiment:** 4
+- **Roll Number:** 2510080019
+- **Experiment Number:** 4
 - **Subject:** Deep Learning Lab
 
-## Aim
+---
 
-To create and manage a deep learning project repository using Git and GitHub, configure a PyTorch development environment with CUDA support, and perform GPU-based tensor computations.
+## 1. Aim
 
-## Objectives
+To create and manage a deep learning project repository using Git and GitHub, configure a PyTorch development environment with CUDA support, and perform GPU-based tensor computations to compare CPU and GPU performance.
 
-- Create and manage a project repository using Git and GitHub.
-- Understand Git commands such as add, commit, push and pull.
-- Configure and verify the PyTorch environment.
-- Check CUDA availability and GPU information.
-- Perform tensor computations on CPU and GPU.
-- Compare CPU and GPU execution time.
-- Verify the correctness of CPU and GPU results.
+## 2. Objectives
 
-## Tools and Technologies Used
+- To understand project repository management using Git and GitHub.
+- To perform Git operations such as initialization, staging, committing, pushing and pulling.
+- To configure and verify the PyTorch development environment.
+- To check CUDA availability and identify the GPU device.
+- To perform tensor operations using CPU and GPU.
+- To measure CPU and GPU execution times.
+- To calculate GPU speedup.
+- To verify the correctness of CPU and GPU computation results.
+- To monitor GPU memory usage.
 
-- Python
-- PyTorch
-- NumPy
-- CUDA
-- Git
-- GitHub
-- Kaggle Notebook
-- Jupyter Notebook
+## 3. Tools and Technologies Used
 
-## Project Structure
+| Component | Technology |
+|---|---|
+| Programming Language | Python 3.13.16 |
+| Deep Learning Framework | PyTorch 2.11.0+cu130 |
+| Numerical Library | NumPy 2.1.3 |
+| GPU Computing | CUDA 13.0 |
+| GPU Device | NVIDIA Tesla T4 |
+| Version Control | Git |
+| Repository Hosting | GitHub |
+| Development Environment | Kaggle Notebook |
+| Operating System | Windows / Kaggle Linux Environment |
+
+## 4. Project Repository Structure
 
 ```text
 Experiment-4-PyTorch-CUDA/
 │
+├── dataset/
+│
+├── models/
+│
 ├── notebooks/
 │   └── Experiment_4_PyTorch_CUDA.ipynb
 │
-├── dataset/
-├── models/
 ├── results/
 │
 ├── train.py
@@ -52,61 +60,213 @@ Experiment-4-PyTorch-CUDA/
 └── .gitignore
 ```
 
-## Implementation
+### Description of Files and Directories
 
-### Part A: Git and GitHub Workflow
+- **dataset/** – Stores dataset files used for deep learning experiments.
+- **models/** – Stores model-related files.
+- **notebooks/** – Contains the Kaggle experiment notebook.
+- **results/** – Stores experiment outputs and results.
+- **train.py** – Python file for model training.
+- **inference.py** – Python file for model inference.
+- **requirements.txt** – Contains project dependencies.
+- **README.md** – Provides project documentation.
+- **.gitignore** – Specifies files and folders that Git should ignore.
 
-1. Installed and verified Git.
-2. Created the project directory and required files.
-3. Initialized the local Git repository.
-4. Added project files using `git add`.
-5. Committed changes using `git commit`.
-6. Connected the local repository to GitHub.
-7. Uploaded the project using `git push`.
+## 5. Part A: Git and GitHub Repository Management
 
-### Part B: PyTorch and CUDA Environment
+Git was used to manage the project repository and GitHub was used to host the project online.
 
-1. Imported PyTorch and NumPy.
-2. Checked the PyTorch version.
-3. Verified CUDA availability.
-4. Retrieved GPU device information.
-5. Created tensors on the CPU and GPU.
-6. Performed matrix multiplication.
-7. Measured CPU and GPU execution times.
-8. Calculated GPU speedup.
-9. Compared CPU and GPU computation results.
-10. Checked GPU memory usage.
+### Git Commands Used
 
-## Git Commands Used
-
+**Initialize the repository:**
 ```bash
 git init
+```
+
+**Check repository status:**
+```bash
 git status
+```
+
+**Add project files:**
+```bash
 git add .
+```
+
+**Commit changes:**
+```bash
 git commit -m "Complete Deep Learning Experiment 4"
+```
+
+**Rename the branch:**
+```bash
 git branch -M main
-git remote add origin <YOUR_REPOSITORY_URL>
+```
+
+**Connect the GitHub repository:**
+```bash
+git remote add origin https://github.com/harshinireddykonda/Experiment-4-PyTorch-CUDA.git
+```
+
+**Push files to GitHub:**
+```bash
 git push -u origin main
+```
+
+**Pull the latest changes:**
+```bash
 git pull origin main
 ```
 
-## Performance Evaluation
+### GitHub Repository
 
-CPU and GPU matrix multiplication were performed to compare their execution times.
+**Repository Link:**  
+https://github.com/harshinireddykonda/Experiment-4-PyTorch-CUDA
 
-- CPU Execution Time: Add your measured value.
-- GPU Execution Time: Add your measured value.
-- GPU Speedup: Add your calculated value.
-- CPU and GPU Results Match: Add True or False from your output.
+## 6. Part B: PyTorch and CUDA Environment Setup
 
-Speedup is calculated using:
+PyTorch was used to perform tensor computations. CUDA availability was checked to verify GPU access.
+
+### Environment Verification Output
+
+```text
+PyTorch Version: 2.11.0+cu130
+CUDA Available: True
+GPU Name: Tesla T4
+CUDA Version: 13.0
+```
+
+The NVIDIA Tesla T4 GPU was successfully detected by PyTorch.
+
+### CPU Tensor Computation
+
+A matrix multiplication operation was performed using CPU tensors.
+
+**Matrix size:** 1000 × 1000
+
+```text
+CPU computation completed.
+CPU Result Shape: torch.Size([1000, 1000])
+```
+
+### GPU Tensor Computation
+
+The same matrix multiplication operation was performed using GPU tensors.
+
+```text
+GPU computation completed.
+GPU Result Shape: torch.Size([1000, 1000])
+```
+
+### CPU and GPU Result Verification
+
+The `torch.allclose()` function was used to compare the CPU and GPU computation results.
+
+```python
+result_check = torch.allclose(
+    C_cpu,
+    C_gpu.cpu(),
+    rtol=1e-3,
+    atol=1e-3
+)
+
+print("CPU and GPU Results Match:", result_check)
+```
+
+**Output:**
+```text
+CPU and GPU Results Match: True
+```
+
+This confirms that the CPU and GPU computations produced numerically matching results within the specified tolerance.
+
+## 7. Performance Evaluation
+
+CPU and GPU execution times were measured for matrix multiplication using PyTorch.
+
+### Execution Time Results
+
+| Parameter | Measured Value |
+|---|---:|
+| CPU Execution Time | 0.07564878 seconds |
+| GPU Execution Time | 0.00598717 seconds |
+| GPU Speedup | 12.64× |
+| CPU and GPU Results Match | True |
+
+### Speedup Calculation
+
+The speedup is calculated using:
 
 **Speedup = CPU Execution Time / GPU Execution Time**
 
-## Result
+Substituting the measured values:
 
-The project repository was created and uploaded to GitHub. PyTorch tensor computations and CPU/GPU performance comparison were implemented using the Kaggle notebook.
+**Speedup = 0.07564878463745117 / 0.0059871673583984375**
 
-## Conclusion
+**Speedup = 12.6352 ≈ 12.64×**
 
-The experiment provided practical understanding of Git and GitHub repository management, PyTorch environment setup, CUDA availability verification, GPU tensor operations, and CPU versus GPU performance evaluation.
+### Performance Analysis
+
+- CPU execution took approximately 0.07565 seconds.
+- GPU execution took approximately 0.00599 seconds.
+- The GPU completed the measured computation approximately 12.64 times faster than the CPU.
+- Both CPU and GPU computation results matched successfully.
+
+The experiment demonstrates the performance advantage of GPU-based parallel computation for this matrix multiplication workload.
+
+## 8. GPU Memory Usage
+
+GPU memory usage was checked using PyTorch CUDA memory functions.
+
+**Output:**
+
+```text
+GPU Name: Tesla T4
+Allocated GPU Memory: 56.55517578125 MB
+Reserved GPU Memory: 68.0 MB
+```
+
+### Memory Analysis
+
+- **Allocated GPU Memory:** 56.56 MB
+- **Reserved GPU Memory:** 68.00 MB
+
+Allocated memory represents memory currently occupied by PyTorch tensors, while reserved memory represents memory managed by PyTorch's caching allocator.
+
+## 9. Software Version Details
+
+The following software versions were verified during the experiment.
+
+| Component | Version |
+|---|---|
+| Python | 3.13.16 |
+| PyTorch | 2.11.0+cu130 |
+| NumPy | 2.1.3 |
+| CUDA | 13.0 |
+| GPU | NVIDIA Tesla T4 |
+
+The `requirements.txt` file was also generated successfully.
+
+## 10. Result
+
+The Deep Learning Experiment 4 was successfully completed.
+
+A project repository was created and uploaded to GitHub using Git. The PyTorch environment was configured and CUDA availability was verified successfully. Matrix multiplication was performed on both CPU and GPU using PyTorch.
+
+The CPU execution time was 0.07564878 seconds, whereas the GPU execution time was 0.00598717 seconds. A GPU speedup of approximately 12.64× was achieved. The CPU and GPU computation results were verified and matched successfully.
+
+## 11. Conclusion
+
+This experiment provided practical knowledge of Git and GitHub repository management and PyTorch-based GPU computing. CUDA was successfully detected, and tensor computations were performed on both CPU and GPU.
+
+The performance comparison demonstrated that the NVIDIA Tesla T4 GPU completed the tested matrix multiplication workload approximately 12.64 times faster than the CPU. The matching computation results confirmed the correctness of the operations within the selected numerical tolerance.
+
+Thus, the objectives of project repository management, CUDA environment verification, GPU computation, and CPU-GPU performance comparison were successfully achieved.
+
+---
+
+**GitHub Repository:**  
+https://github.com/harshinireddykonda/Experiment-4-PyTorch-CUDA
+
+**Experiment Notebook:**  
+https://github.com/harshinireddykonda/Experiment-4-PyTorch-CUDA/blob/main/notebooks/Experiment_4_PyTorch_CUDA.ipynb
